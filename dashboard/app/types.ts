@@ -56,6 +56,17 @@ export interface BtcConfig {
   minBtcMovePercent: number;
 }
 
+export type BtcSkipReason =
+  | "ORDERS_DISABLED"
+  | "NO_BTC_PRICE"
+  | "TOO_LATE"
+  | "NO_START_PRICE"
+  | "INVALID_ENTRY_PRICE"
+  | "ENTRY_TOO_LOW"
+  | "LOW_EDGE"
+  | "LOW_BTC_MOVE"
+  | "NO_ENTRY_SIGNAL";
+
 export interface BtcState {
   type: "btc-state";
   timestamp: string;
@@ -77,6 +88,14 @@ export interface BtcState {
   };
   pendingTrades: BtcPendingTrade[];
   recentTrades: BtcResolvedTrade[];
+  currentWindowSkip?: {
+    reason: BtcSkipReason;
+    detail: string;
+  } | null;
+  skipStats?: {
+    skippedMarkets: number;
+    counts: Partial<Record<BtcSkipReason, number>>;
+  };
   // V2 fields
   priceHistory: PricePoint[];
   pnlHistory: PnlPoint[];

@@ -176,7 +176,6 @@ function loadAllTimePnlBase() {
   const files = [
     ...listJsonlFiles("data/trades/btc"),
     ...listJsonlFiles("data/trades/archive", "trades"),
-    "trades.jsonl", // legacy root path
   ];
 
   let total = 0;
@@ -894,6 +893,7 @@ function buildBroadcastState() {
 
   // Find the current/next window
   let currentWindow: any = null;
+  let currentWindowSkip: { reason: SkipReason; detail: string } | null = null;
   const upcoming: Market5Min[] = [];
 
   for (const [, m] of state.markets) {
@@ -920,6 +920,10 @@ function buildBroadcastState() {
       downPrice: m.downPrice,
       entered,
     };
+
+    if (!entered) {
+      currentWindowSkip = state.lastSkipReasonByTicker.get(m.ticker) ?? null;
+    }
   }
 
   // Upcoming windows (next 5)
@@ -986,6 +990,7 @@ function buildBroadcastState() {
     },
     pendingTrades,
     recentTrades,
+    currentWindowSkip,
     skipStats: {
       skippedMarkets: state.skippedMarkets,
       counts: state.skipCounts,

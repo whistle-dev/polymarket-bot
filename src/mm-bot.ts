@@ -159,7 +159,6 @@ function loadAllTimeRealizedPnlBase() {
   const files = [
     ...listJsonlFiles("data/trades/mm"),
     ...listJsonlFiles("data/trades/archive", "mm-trades"),
-    "mm-trades.jsonl", // legacy root path
   ];
 
   let total = 0;

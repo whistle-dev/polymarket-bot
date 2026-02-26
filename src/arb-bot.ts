@@ -141,7 +141,6 @@ function loadAllTimeProfitBase() {
   const files = [
     ...listJsonlFiles("data/trades/arb"),
     ...listJsonlFiles("data/trades/archive", "arb-trades"),
-    "arb-trades.jsonl", // legacy root path
   ];
 
   let total = 0;

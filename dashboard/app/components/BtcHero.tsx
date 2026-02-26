@@ -63,6 +63,13 @@ export default function BtcHero({ data }: { data: BtcState | null }) {
 
   const { btcPrice, currentWindow, priceHistory, pendingTrades } = data;
   const windowTimes = currentWindow ? parseWindowTimes(currentWindow.ticker) : null;
+  const currentSkip = data.currentWindowSkip;
+
+  const topSkip = data.skipStats
+    ? Object.entries(data.skipStats.counts)
+        .filter((entry): entry is [string, number] => typeof entry[1] === "number" && entry[1] > 0)
+        .sort((a, b) => b[1] - a[1])[0]
+    : null;
 
   // Price delta from window start
   const priceDelta =
@@ -245,6 +252,35 @@ export default function BtcHero({ data }: { data: BtcState | null }) {
                 POSITION_ACTIVE
               </span>
             )}
+            {!currentWindow.entered && currentSkip && (
+              <span
+                className="mono"
+                style={{
+                  padding: "6px 12px",
+                  border: "1px solid var(--amber)",
+                  background: "var(--amber-bg)",
+                  color: "var(--amber)",
+                  fontSize: 11,
+                  maxWidth: 520,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
+                title={`${currentSkip.reason}: ${currentSkip.detail}`}
+              >
+                SKIP_REASON: {currentSkip.reason} | {currentSkip.detail}
+              </span>
+            )}
+            {!currentWindow.entered && !currentSkip && (
+              <span className="mono" style={{ fontSize: 11, color: "var(--text-secondary)" }}>
+                SKIP_REASON: WAITING_FOR_ENTRY_WINDOW
+              </span>
+            )}
+            {topSkip && (
+              <span className="mono" style={{ fontSize: 11, color: "var(--text-tertiary)" }}>
+                TOP_SKIP: {topSkip[0]} ({String(topSkip[1]).padStart(3, "0")})
+              </span>
+            )}
             <span className="mono" style={{ fontSize: 12, color: pendingTrades.length > 0 ? "var(--orange)" : "var(--text-tertiary)" }}>
               OPEN_ORDERS: {pendingTrades.length.toString().padStart(2, "0")}
             </span>
@@ -391,4 +427,3 @@ function PriceChart({
     </svg>
   );
 }
-
