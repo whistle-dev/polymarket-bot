@@ -1,0 +1,8 @@
+node_modules/
+dashboard/node_modules/
+dashboard/.next/
+data/
+*.jsonl
+.agents/
+.DS_Store
+dashboard/tsconfig.tsbuildinfo

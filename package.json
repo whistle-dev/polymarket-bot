@@ -1,0 +1,30 @@
+{
+  "name": "polymarket-btc-bot",
+  "version": "1.0.0",
+  "description": "Polymarket 5-min BTC dry-run trading bot",
+  "scripts": {
+    "bot": "tsx src/bot.ts",
+    "arb": "tsx src/arb-bot.ts",
+    "mm": "tsx src/mm-bot.ts",
+    "gui": "npm run dev --prefix dashboard",
+    "dashboard": "concurrently -n BTC,ARB,GUI -c yellow,magenta,cyan \"npm run bot\" \"npm run arb\" \"npm run gui\"",
+    "dashboard:all": "concurrently -n BTC,ARB,MM,GUI -c yellow,magenta,green,cyan \"npm run bot\" \"npm run arb\" \"npm run mm\" \"npm run gui\"",
+    "dashboard:gui": "concurrently -n GUI -c cyan \"npm run gui\"",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.1",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
